@@ -34,6 +34,9 @@ on:
       - "scripts/sync-android-assets.py"
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-apk:
     runs-on: ubuntu-latest
@@ -63,10 +66,37 @@ jobs:
         working-directory: android
         run: ./gradlew assembleDebug --no-daemon --stacktrace
 
-      - name: Upload debug APK
+      - name: Validate debug APK
+        working-directory: android
+        shell: bash
+        run: |
+          apk=$(find app/build/outputs/apk/debug -maxdepth 1 -type f -name '*.apk' | head -n 1)
+          test -n "$apk"
+          unzip -t "$apk" >/dev/null
+          sha256sum "$apk"
+
+      - name: Upload debug APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: python-academy-debug-apk
           path: android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14
+
+      - name: Publish debug APK to GitHub Release
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        working-directory: android
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          apk=$(find app/build/outputs/apk/debug -maxdepth 1 -type f -name '*.apk' | head -n 1)
+          test -n "$apk"
+          if gh release view v1.0.0-debug >/dev/null 2>&1; then
+            gh release upload v1.0.0-debug "$apk" --clobber
+          else
+            gh release create v1.0.0-debug "$apk" \
+              --target "$GITHUB_SHA" \
+              --title "Python Academy 1.0.0 (debug)" \
+              --notes "Offline Python Academy Android debug build. Install the APK on an Android device."
+          fi
