@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#151a2d" />
+    <meta
+      name="description"
+      content="Python Академия — интерактивный учебник по Python с уроками, практикой и проверкой ответов."
+    />
+    <title>Python Академия — интерактивный учебник</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="Навигация по курсу">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">Py</div>
+          <div>
+            <div class="brand-name">Python Академия</div>
+            <div class="brand-subtitle">учись · практикуй · расти</div>
+          </div>
+        </div>
+
+        <div class="sidebar-progress">
+          <div class="sidebar-progress-row">
+            <span>Прогресс курса</span>
+            <strong id="sidebarProgressText">0 из 13</strong>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <span id="sidebarProgressBar"></span>
+          </div>
+        </div>
+
+        <label class="search-field" for="courseSearch">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+          </svg>
+          <input
+            id="courseSearch"
+            type="search"
+            placeholder="Найти тему…"
+            autocomplete="off"
+          />
+        </label>
+
+        <nav id="moduleNav" class="module-nav"></nav>
+
+        <div class="sidebar-footer">
+          <button id="resetProgressBtn" class="sidebar-reset" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+              <path d="M3 3v5h5"></path>
+            </svg>
+            Сбросить прогресс
+          </button>
+        </div>
+      </aside>
+
+      <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+      <main class="main">
+        <header class="topbar">
+          <button
+            class="icon-button menu-button"
+            id="menuButton"
+            type="button"
+            aria-label="Открыть меню"
+            aria-expanded="false"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16"></path>
+            </svg>
+          </button>
+
+          <div class="topbar-title">
+            <span class="eyebrow">Интерактивный учебник</span>
+            <strong id="topbarTitle">Python с нуля</strong>
+          </div>
+
+          <nav class="top-nav" aria-label="Разделы приложения">
+            <button class="top-nav-button active" type="button" data-view="course">Курс</button>
+            <button class="top-nav-button" type="button" data-view="cheatsheet">Шпаргалка</button>
+            <button class="top-nav-button" type="button" data-view="progress">Прогресс</button>
+          </nav>
+
+          <button
+            class="icon-button theme-button"
+            id="themeButton"
+            type="button"
+            aria-label="Переключить тему"
+            title="Переключить тему"
+          >
+            <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"></path>
+            </svg>
+            <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+            </svg>
+          </button>
+        </header>
+
+        <div class="content-wrap">
+          <section id="courseView" class="view">
+            <div class="lesson-header">
+              <div class="lesson-heading-copy">
+                <span class="pill" id="lessonModule">Модуль 01</span>
+                <h1 id="lessonTitle">Первый шаг в Python</h1>
+                <p id="lessonDescription"></p>
+              </div>
+              <div class="lesson-meta">
+                <span class="meta-item">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M12 7v5l3 2"></path>
+                  </svg>
+                  <span id="lessonDuration">7 мин</span>
+                </span>
+                <span class="status-badge" id="lessonStatus">В процессе</span>
+              </div>
+            </div>
+
+            <div class="lesson-layout">
+              <article class="lesson-card">
+                <div id="lessonContent" class="lesson-content"></div>
+              </article>
+
+              <aside class="lesson-aside">
+                <div class="aside-card progress-card">
+                  <div class="progress-ring" id="progressRing">
+                    <div><strong id="progressPercent">0%</strong><span> курса</span></div>
+                  </div>
+                  <h3>Твой прогресс</h3>
+                  <p id="asideProgressText">Пройди первый урок, чтобы начать.</p>
+                </div>
+                <div class="aside-card tip-card">
+                  <div class="tip-icon" aria-hidden="true">✦</div>
+                  <h3>Совет</h3>
+                  <p id="lessonTip">Не просто читай код — запускай примеры и меняй их.</p>
+                </div>
+              </aside>
+            </div>
+
+            <section class="quiz-section" aria-labelledby="quizHeading">
+              <div class="section-heading">
+                <div>
+                  <span class="eyebrow">Проверка знаний</span>
+                  <h2 id="quizHeading">Практика</h2>
+                </div>
+                <span class="score-badge hidden" id="quizScore"></span>
+              </div>
+              <p class="section-description">Выбери ответы и нажми «Проверить ответы». Разбор появится сразу.</p>
+              <form id="quizForm"></form>
+              <div class="quiz-actions">
+                <button class="primary-button" id="checkAnswers" type="submit" form="quizForm">
+                  Проверить ответы
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m5 12 4 4L19 6"></path>
+                  </svg>
+                </button>
+                <button class="secondary-button hidden" id="retryQuiz" type="button">Пройти заново</button>
+              </div>
+              <div id="quizFeedback" class="quiz-feedback hidden" role="status"></div>
+            </section>
+
+            <div class="lesson-footer">
+              <button class="nav-button" id="prevLesson" type="button">
+                <span aria-hidden="true">←</span> Предыдущий
+              </button>
+              <button class="complete-button" id="completeLesson" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m5 12 4 4L19 6"></path>
+                </svg>
+                Отметить пройденным
+              </button>
+              <button class="nav-button next-button" id="nextLesson" type="button">
+                Следующий <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </section>
+
+          <section id="cheatsheetView" class="view hidden">
+            <div class="page-heading">
+              <span class="eyebrow">Быстрый доступ</span>
+              <h1>Шпаргалка Python</h1>
+              <p>Основной синтаксис и команды, которые пригодятся во время практики.</p>
+            </div>
+
+            <div class="cheat-grid">
+              <article class="info-card">
+                <div class="info-card-icon purple">01</div>
+                <h2>Переменные и типы</h2>
+                <pre><code>name = "Аня"
+age = 20
+is_student = True
+print(type(age))  # &lt;class 'int'&gt;</code></pre>
+                <p><code>int</code>, <code>float</code>, <code>str</code>, <code>bool</code></p>
+              </article>
+
+              <article class="info-card">
+                <div class="info-card-icon teal">02</div>
+                <h2>Условия и циклы</h2>
+                <pre><code>if age &gt;= 18:
+    print("Совершеннолетний")
+else:
+    print("Ещё нет")
+
+for i in range(3):
+    print(i)</code></pre>
+                <p>Отступы в Python — часть синтаксиса.</p>
+              </article>
+
+              <article class="info-card">
+                <div class="info-card-icon orange">03</div>
+                <h2>Функции</h2>
+                <pre><code>def greet(name: str) -&gt; str:
+    return f"Привет, {name}!"
+
+print(greet("Аня"))</code></pre>
+                <p><code>def</code> объявляет функцию, <code>return</code> возвращает результат.</p>
+              </article>
+
+              <article class="info-card">
+                <div class="info-card-icon blue">04</div>
+                <h2>Коллекции</h2>
+                <pre><code>fruits = ["яблоко", "груша"]
+person = {"name": "Аня", "age": 20}
+unique = {1, 2, 3}
+
+fruits.append("слива")
+print(person["name"])</code></pre>
+                <p>Список, словарь и множество решают разные задачи.</p>
+              </article>
+
+              <article class="info-card">
+                <div class="info-card-icon pink">05</div>
+                <h2>Файлы и ошибки</h2>
+                <pre><code>with open("notes.txt", encoding="utf-8") as file:
+    text = file.read()
+
+try:
+    age = int("20")
+except ValueError:
+    print("Некорректное число")</code></pre>
+                <p><code>with</code> помогает автоматически закрыть файл.</p>
+              </article>
+
+              <article class="info-card">
+                <div class="info-card-icon green">06</div>
+                <h2>Полезные команды</h2>
+                <pre><code>python --version
+python script.py
+python -m pip install requests
+python -m pytest</code></pre>
+                <p>Команды выполняются в терминале, а не в Python-коде.</p>
+              </article>
+            </div>
+          </section>
+
+          <section id="progressView" class="view hidden">
+            <div class="page-heading">
+              <span class="eyebrow">Твои результаты</span>
+              <h1>Прогресс курса</h1>
+              <p>Здесь собраны пройденные уроки и лучшие результаты практики.</p>
+            </div>
+            <div id="progressContent"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="course-data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

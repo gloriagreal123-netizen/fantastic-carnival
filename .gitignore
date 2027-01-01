@@ -1,0 +1,14 @@
+# Android and Gradle
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.apk
+*.aab
+*.iml
+.idea/
+
+# Local tools and logs
+__pycache__/
+*.log
+.DS_Store
