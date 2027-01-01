@@ -47,15 +47,17 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v4
-        with:
-          cmdline-tools-version: 15859902
-          log-accepted-android-sdk-licenses: false
-          packages: |
-            platform-tools
-            platforms;android-34
-            build-tools;34.0.0
+      - name: Inspect Android SDK
+        shell: bash
+        run: |
+          echo "ANDROID_HOME=${ANDROID_HOME:-}"
+          echo "ANDROID_SDK_ROOT=${ANDROID_SDK_ROOT:-}"
+          java -version
+          if [ -n "${ANDROID_HOME:-}" ]; then
+            ls "${ANDROID_HOME}/platforms" || true
+            ls "${ANDROID_HOME}/build-tools" || true
+          fi
+          command -v sdkmanager || true
 
       - name: Build debug APK
         working-directory: android
