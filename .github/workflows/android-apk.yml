@@ -73,6 +73,8 @@ jobs:
           apk=$(find app/build/outputs/apk/debug -maxdepth 1 -type f -name '*.apk' | head -n 1)
           test -n "$apk"
           unzip -t "$apk" >/dev/null
+          unzip -l "$apk" | grep -q 'assets/www/index.html'
+          unzip -l "$apk" | grep -q 'assets/www/app.js'
           sha256sum "$apk"
 
       - name: Upload debug APK artifact
@@ -92,11 +94,11 @@ jobs:
         run: |
           apk=$(find app/build/outputs/apk/debug -maxdepth 1 -type f -name '*.apk' | head -n 1)
           test -n "$apk"
-          if gh release view v1.0.0-debug >/dev/null 2>&1; then
-            gh release upload v1.0.0-debug "$apk" --clobber
+          if gh release view v1.0.1-debug >/dev/null 2>&1; then
+            gh release upload v1.0.1-debug "$apk" --clobber
           else
-            gh release create v1.0.0-debug "$apk" \
+            gh release create v1.0.1-debug "$apk" \
               --target "$GITHUB_SHA" \
-              --title "Python Academy 1.0.0 (debug)" \
+              --title "Python Academy 1.0.1 (debug)" \
               --notes "Offline Python Academy Android debug build. Install the APK on an Android device."
           fi

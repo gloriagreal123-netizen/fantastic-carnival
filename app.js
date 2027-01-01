@@ -512,7 +512,8 @@
   }
 
   function registerServiceWorker() {
-    if (!("serviceWorker" in navigator) || !location.protocol.startsWith("http")) return;
+    const isAndroidAssetOrigin = location.hostname === "appassets.androidplatform.net";
+    if (isAndroidAssetOrigin || !("serviceWorker" in navigator) || !location.protocol.startsWith("http")) return;
     window.addEventListener("load", () => {
       navigator.serviceWorker.register("./sw.js").catch(() => {
         // Офлайн-кэш — необязательное улучшение.
