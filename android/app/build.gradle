@@ -3,15 +3,15 @@ plugins {
 }
 
 android {
-    namespace 'com.pythonacademy.app'
+    namespace 'com.pythonacademy.nativeapp'
     compileSdk 34
 
     defaultConfig {
-        applicationId 'com.pythonacademy.app'
-        minSdk 23
+        applicationId 'com.pythonacademy.nativeapp'
+        minSdk 21
         targetSdk 34
-        versionCode 3
-        versionName '1.0.2'
+        versionCode 4
+        versionName '1.0.3'
     }
 
     buildTypes {

@@ -15,6 +15,7 @@ on:
       - "icon-192.png"
       - "icon-512.png"
       - "scripts/sync-android-assets.py"
+      - "scripts/export-native-course.js"
   push:
     branches:
       - main
@@ -32,6 +33,7 @@ on:
       - "icon-192.png"
       - "icon-512.png"
       - "scripts/sync-android-assets.py"
+      - "scripts/export-native-course.js"
   workflow_dispatch:
 
 permissions:
@@ -43,6 +45,16 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Sync course assets
+        run: |
+          python3 scripts/sync-android-assets.py
+          node scripts/export-native-course.js
 
       - name: Set up Java 17
         uses: actions/setup-java@v5
@@ -70,35 +82,23 @@ jobs:
         working-directory: android
         shell: bash
         run: |
-          apk=$(find app/build/outputs/apk/debug -maxdepth 1 -type f -name '*.apk' | head -n 1)
-          test -n "$apk"
+          apk="app/build/outputs/apk/debug/app-debug.apk"
+          test -f "$apk"
           unzip -t "$apk" >/dev/null
-          unzip -l "$apk" | grep -q 'assets/www/index.html'
-          unzip -l "$apk" | grep -q 'assets/www/app.js'
-          unzip -l "$apk" | grep -q 'ic_launcher'
+          unzip -l "$apk" > /tmp/apk-contents.txt
+          grep 'assets/course.json' /tmp/apk-contents.txt >/dev/null
+          grep 'ic_launcher' /tmp/apk-contents.txt >/dev/null
           sha256sum "$apk"
 
       - name: Verify APK signature
-        continue-on-error: true
         working-directory: android
         shell: bash
         run: |
-          apk=$(find app/build/outputs/apk/debug -maxdepth 1 -type f -name '*.apk' | head -n 1)
+          apk="app/build/outputs/apk/debug/app-debug.apk"
           sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
           apksigner_bin=$(find "$sdk_root/build-tools" -type f -name apksigner | sort -V | tail -n 1)
           test -n "$apksigner_bin"
           "$apksigner_bin" verify --verbose "$apk"
-
-      - name: Verify launcher activity
-        continue-on-error: true
-        working-directory: android
-        shell: bash
-        run: |
-          apk=$(find app/build/outputs/apk/debug -maxdepth 1 -type f -name '*.apk' | head -n 1)
-          sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
-          aapt_bin=$(find "$sdk_root/build-tools" -type f -name aapt | sort -V | tail -n 1)
-          test -n "$aapt_bin"
-          "$aapt_bin" dump badging "$apk" | grep -q 'launchable-activity:'
 
       - name: Upload debug APK artifact
         uses: actions/upload-artifact@v4
@@ -115,13 +115,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
-          apk=$(find app/build/outputs/apk/debug -maxdepth 1 -type f -name '*.apk' | head -n 1)
-          test -n "$apk"
-          if gh release view v1.0.2-debug >/dev/null 2>&1; then
-            gh release upload v1.0.2-debug "$apk" --clobber
+          apk="app/build/outputs/apk/debug/app-debug.apk"
+          test -f "$apk"
+          release_apk="PythonAcademy-1.0.3-debug.apk"
+          cp "$apk" "$release_apk"
+          if gh release view v1.0.3-debug >/dev/null 2>&1; then
+            gh release upload v1.0.3-debug "$release_apk" --clobber
           else
-            gh release create v1.0.2-debug "$apk" \
+            gh release create v1.0.3-debug "$release_apk" \
               --target "$GITHUB_SHA" \
-              --title "Python Academy 1.0.2 (debug)" \
-              --notes "Offline Python Academy Android debug build. Install the APK on an Android device."
+              --title "Python Academy 1.0.3 (debug)" \
+              --notes "Native offline Android version 1.0.3. No WebView. If you have an older debug version, uninstall it before installing this package."
           fi
