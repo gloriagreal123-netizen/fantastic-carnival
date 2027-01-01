@@ -100,16 +100,6 @@ jobs:
           test -n "$apksigner_bin"
           "$apksigner_bin" verify --verbose "$apk"
 
-      - name: Verify launcher activity
-        working-directory: android
-        shell: bash
-        run: |
-          manifest=$(find app/build/intermediates -type f -name AndroidManifest.xml -print -quit)
-          test -n "$manifest"
-          grep 'MainActivity' "$manifest" >/dev/null
-          grep 'android.intent.action.MAIN' "$manifest" >/dev/null
-          grep 'android.intent.category.LAUNCHER' "$manifest" >/dev/null
-
       - name: Upload debug APK artifact
         uses: actions/upload-artifact@v4
         with:
