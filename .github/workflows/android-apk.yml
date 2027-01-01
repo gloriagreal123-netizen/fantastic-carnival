@@ -75,6 +75,14 @@ jobs:
           unzip -t "$apk" >/dev/null
           unzip -l "$apk" | grep -q 'assets/www/index.html'
           unzip -l "$apk" | grep -q 'assets/www/app.js'
+          unzip -l "$apk" | grep -q 'ic_launcher'
+          sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          apksigner_bin=$(find "$sdk_root/build-tools" -type f -name apksigner | sort -V | tail -n 1)
+          aapt_bin=$(find "$sdk_root/build-tools" -type f -name aapt | sort -V | tail -n 1)
+          test -n "$apksigner_bin"
+          test -n "$aapt_bin"
+          "$apksigner_bin" verify --verbose "$apk"
+          "$aapt_bin" dump badging "$apk" | grep -q 'launchable-activity:'
           sha256sum "$apk"
 
       - name: Upload debug APK artifact
@@ -94,11 +102,11 @@ jobs:
         run: |
           apk=$(find app/build/outputs/apk/debug -maxdepth 1 -type f -name '*.apk' | head -n 1)
           test -n "$apk"
-          if gh release view v1.0.1-debug >/dev/null 2>&1; then
-            gh release upload v1.0.1-debug "$apk" --clobber
+          if gh release view v1.0.2-debug >/dev/null 2>&1; then
+            gh release upload v1.0.2-debug "$apk" --clobber
           else
-            gh release create v1.0.1-debug "$apk" \
+            gh release create v1.0.2-debug "$apk" \
               --target "$GITHUB_SHA" \
-              --title "Python Academy 1.0.1 (debug)" \
+              --title "Python Academy 1.0.2 (debug)" \
               --notes "Offline Python Academy Android debug build. Install the APK on an Android device."
           fi
