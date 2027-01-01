@@ -100,6 +100,22 @@ jobs:
           test -n "$apksigner_bin"
           "$apksigner_bin" verify --verbose "$apk"
 
+      - name: Verify launcher activity and icon
+        working-directory: android
+        shell: bash
+        run: |
+          apk="app/build/outputs/apk/debug/app-debug.apk"
+          sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          aapt_bin=$(find "$sdk_root/build-tools" -type f -name aapt | sort -V | tail -n 1)
+          test -n "$aapt_bin"
+          "$aapt_bin" dump badging "$apk" > /tmp/apk-badging.txt
+          cat /tmp/apk-badging.txt
+          grep "launchable-activity: name='com.pythonacademy.nativeapp.MainActivity'" /tmp/apk-badging.txt >/dev/null
+          grep 'application-icon' /tmp/apk-badging.txt >/dev/null
+          "$aapt_bin" dump xmltree "$apk" AndroidManifest.xml > /tmp/apk-manifest.txt
+          grep 'android.intent.action.MAIN' /tmp/apk-manifest.txt >/dev/null
+          grep 'android.intent.category.LAUNCHER' /tmp/apk-manifest.txt >/dev/null
+
       - name: Upload debug APK artifact
         uses: actions/upload-artifact@v4
         with:
@@ -117,13 +133,13 @@ jobs:
         run: |
           apk="app/build/outputs/apk/debug/app-debug.apk"
           test -f "$apk"
-          release_apk="PythonAcademy-1.0.3-debug.apk"
+          release_apk="PythonAcademy-1.0.4-debug.apk"
           cp "$apk" "$release_apk"
-          if gh release view v1.0.3-debug >/dev/null 2>&1; then
-            gh release upload v1.0.3-debug "$release_apk" --clobber
+          if gh release view v1.0.4-debug >/dev/null 2>&1; then
+            gh release upload v1.0.4-debug "$release_apk" --clobber
           else
-            gh release create v1.0.3-debug "$release_apk" \
+            gh release create v1.0.4-debug "$release_apk" \
               --target "$GITHUB_SHA" \
-              --title "Python Academy 1.0.3 (debug)" \
-              --notes "Native offline Android version 1.0.3. No WebView. If you have an older debug version, uninstall it before installing this package."
+              --title "Python Academy 1.0.4 (debug)" \
+              --notes "Native offline Android version 1.0.4. Fixed the launcher icon and MAIN/LAUNCHER activity. No WebView. If you installed an older debug package, uninstall it before installing this version."
           fi
