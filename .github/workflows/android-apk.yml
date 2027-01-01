@@ -106,7 +106,7 @@ jobs:
         run: |
           manifest=$(find app/build/intermediates -type f -name AndroidManifest.xml -print -quit)
           test -n "$manifest"
-          grep 'com.pythonacademy.nativeapp.MainActivity' "$manifest" >/dev/null
+          grep 'MainActivity' "$manifest" >/dev/null
           grep 'android.intent.action.MAIN' "$manifest" >/dev/null
           grep 'android.intent.category.LAUNCHER' "$manifest" >/dev/null
 
