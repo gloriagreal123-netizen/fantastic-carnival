@@ -7,29 +7,33 @@ import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.ViewGroup;
+import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
-import androidx.webkit.WebViewAssetLoader;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.Collections;
+import java.util.Locale;
 
 /** Offline WebView shell for the packaged Python Academy course. */
 public class MainActivity extends Activity {
     private static final String ASSET_ORIGIN = "appassets.androidplatform.net";
+    private static final String ASSET_PREFIX = "/assets/";
     private static final String COURSE_URL = "https://appassets.androidplatform.net/assets/www/index.html";
+    private static final String FALLBACK_URL = "file:///android_asset/www/index.html";
 
     private WebView webView;
-    private WebViewAssetLoader assetLoader;
+    private boolean fallbackAttempted;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
-        assetLoader = new WebViewAssetLoader.Builder()
-                .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
-                .build();
 
         webView = new WebView(this);
         webView.setLayoutParams(new ViewGroup.LayoutParams(
@@ -50,7 +54,7 @@ public class MainActivity extends Activity {
         webView.setWebViewClient(new WebViewClient() {
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
-                return assetLoader.shouldInterceptRequest(request.getUrl());
+                return loadAsset(request.getUrl());
             }
 
             @Override
@@ -71,10 +75,95 @@ public class MainActivity extends Activity {
                 }
                 return false;
             }
+
+            @Override
+            public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
+                if (request.isForMainFrame()) {
+                    openFallback(view);
+                }
+            }
         });
 
         setContentView(webView);
         webView.loadUrl(COURSE_URL);
+    }
+
+    private WebResourceResponse loadAsset(Uri uri) {
+        if (!ASSET_ORIGIN.equals(uri.getHost())) {
+            return null;
+        }
+
+        String path = uri.getPath();
+        if (path == null || !path.startsWith(ASSET_PREFIX)) {
+            return assetNotFound();
+        }
+
+        String assetPath = path.substring(ASSET_PREFIX.length());
+        if (assetPath.length() == 0 || assetPath.contains("..") || assetPath.startsWith("/")) {
+            return assetNotFound();
+        }
+
+        try (InputStream input = getAssets().open(assetPath)) {
+            ByteArrayOutputStream output = new ByteArrayOutputStream();
+            byte[] buffer = new byte[8192];
+            int count;
+            while ((count = input.read(buffer)) != -1) {
+                output.write(buffer, 0, count);
+            }
+
+            String mimeType = getMimeType(assetPath);
+            String encoding = isTextMimeType(mimeType) ? "UTF-8" : null;
+            return new WebResourceResponse(
+                    mimeType,
+                    encoding,
+                    new ByteArrayInputStream(output.toByteArray()));
+        } catch (IOException error) {
+            return assetNotFound();
+        }
+    }
+
+    private WebResourceResponse assetNotFound() {
+        byte[] body = "Asset not found".getBytes();
+        return new WebResourceResponse(
+                "text/plain",
+                "UTF-8",
+                404,
+                "Not Found",
+                Collections.<String, String>emptyMap(),
+                new ByteArrayInputStream(body));
+    }
+
+    private String getMimeType(String path) {
+        String lower = path.toLowerCase(Locale.ROOT);
+        if (lower.endsWith(".html")) return "text/html";
+        if (lower.endsWith(".js")) return "application/javascript";
+        if (lower.endsWith(".css")) return "text/css";
+        if (lower.endsWith(".webmanifest")) return "application/manifest+json";
+        if (lower.endsWith(".json")) return "application/json";
+        if (lower.endsWith(".svg")) return "image/svg+xml";
+        if (lower.endsWith(".png")) return "image/png";
+        if (lower.endsWith(".jpg") || lower.endsWith(".jpeg")) return "image/jpeg";
+        if (lower.endsWith(".txt")) return "text/plain";
+        return "application/octet-stream";
+    }
+
+    private boolean isTextMimeType(String mimeType) {
+        return mimeType.startsWith("text/")
+                || mimeType.contains("javascript")
+                || mimeType.contains("json")
+                || mimeType.contains("xml");
+    }
+
+    private void openFallback(WebView view) {
+        if (fallbackAttempted) {
+            return;
+        }
+        fallbackAttempted = true;
+        WebSettings settings = view.getSettings();
+        settings.setAllowFileAccess(true);
+        settings.setAllowFileAccessFromFileURLs(true);
+        settings.setAllowUniversalAccessFromFileURLs(true);
+        view.loadUrl(FALLBACK_URL);
     }
 
     @Override
