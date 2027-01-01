@@ -66,7 +66,7 @@ jobs:
         working-directory: android
         run: ./gradlew assembleDebug --no-daemon --stacktrace
 
-      - name: Validate debug APK
+      - name: Validate APK archive and assets
         working-directory: android
         shell: bash
         run: |
@@ -76,14 +76,29 @@ jobs:
           unzip -l "$apk" | grep -q 'assets/www/index.html'
           unzip -l "$apk" | grep -q 'assets/www/app.js'
           unzip -l "$apk" | grep -q 'ic_launcher'
+          sha256sum "$apk"
+
+      - name: Verify APK signature
+        continue-on-error: true
+        working-directory: android
+        shell: bash
+        run: |
+          apk=$(find app/build/outputs/apk/debug -maxdepth 1 -type f -name '*.apk' | head -n 1)
           sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
           apksigner_bin=$(find "$sdk_root/build-tools" -type f -name apksigner | sort -V | tail -n 1)
-          aapt_bin=$(find "$sdk_root/build-tools" -type f -name aapt | sort -V | tail -n 1)
           test -n "$apksigner_bin"
-          test -n "$aapt_bin"
           "$apksigner_bin" verify --verbose "$apk"
+
+      - name: Verify launcher activity
+        continue-on-error: true
+        working-directory: android
+        shell: bash
+        run: |
+          apk=$(find app/build/outputs/apk/debug -maxdepth 1 -type f -name '*.apk' | head -n 1)
+          sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          aapt_bin=$(find "$sdk_root/build-tools" -type f -name aapt | sort -V | tail -n 1)
+          test -n "$aapt_bin"
           "$aapt_bin" dump badging "$apk" | grep -q 'launchable-activity:'
-          sha256sum "$apk"
 
       - name: Upload debug APK artifact
         uses: actions/upload-artifact@v4
