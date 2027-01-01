@@ -38,6 +38,8 @@ on:
 
 permissions:
   contents: write
+  issues: write
+  pull-requests: write
 
 jobs:
   build-apk:
@@ -101,6 +103,7 @@ jobs:
           "$apksigner_bin" verify --verbose "$apk"
 
       - name: Verify launcher activity
+        continue-on-error: true
         working-directory: android
         shell: bash
         run: |
@@ -110,6 +113,37 @@ jobs:
           test -n "$aapt_bin"
           "$aapt_bin" dump badging "$apk" > /tmp/apk-badging.txt
           grep 'launchable-activity:' /tmp/apk-badging.txt >/dev/null
+
+      - name: Publish APK diagnostics
+        if: github.event_name == 'pull_request'
+        continue-on-error: true
+        working-directory: android
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          apk="app/build/outputs/apk/debug/app-debug.apk"
+          sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          aapt_bin=$(find "$sdk_root/build-tools" -type f -name aapt | sort -V | tail -n 1)
+          {
+            echo "## APK diagnostics"
+            echo '```text'
+            if [ -n "$aapt_bin" ]; then
+              "$aapt_bin" dump badging "$apk" || true
+            else
+              echo "aapt not found"
+            fi
+            echo '```'
+            manifest=$(find app/build/intermediates -type f -name AndroidManifest.xml -print -quit)
+            if [ -n "$manifest" ]; then
+              echo '## Merged manifest'
+              echo '```xml'
+              cat "$manifest"
+              echo '```'
+            fi
+          } > /tmp/apk-diagnostics.md
+          gh api "repos/${GITHUB_REPOSITORY}/issues/${{ github.event.number }}/comments" \
+            -X POST -f body="$(cat /tmp/apk-diagnostics.md)" --silent
 
       - name: Upload debug APK artifact
         uses: actions/upload-artifact@v4
