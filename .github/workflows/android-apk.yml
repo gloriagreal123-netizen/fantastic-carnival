@@ -82,18 +82,19 @@ jobs:
         working-directory: android
         shell: bash
         run: |
-          apk=$(find app/build/outputs/apk/debug -maxdepth 1 -type f -name '*.apk' | head -n 1)
-          test -n "$apk"
+          apk="app/build/outputs/apk/debug/app-debug.apk"
+          test -f "$apk"
           unzip -t "$apk" >/dev/null
-          unzip -l "$apk" | grep -q 'assets/course.json'
-          unzip -l "$apk" | grep -q 'ic_launcher'
+          unzip -l "$apk" > /tmp/apk-contents.txt
+          grep 'assets/course.json' /tmp/apk-contents.txt >/dev/null
+          grep 'ic_launcher' /tmp/apk-contents.txt >/dev/null
           sha256sum "$apk"
 
       - name: Verify APK signature
         working-directory: android
         shell: bash
         run: |
-          apk=$(find app/build/outputs/apk/debug -maxdepth 1 -type f -name '*.apk' | head -n 1)
+          apk="app/build/outputs/apk/debug/app-debug.apk"
           sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
           apksigner_bin=$(find "$sdk_root/build-tools" -type f -name apksigner | sort -V | tail -n 1)
           test -n "$apksigner_bin"
@@ -103,11 +104,12 @@ jobs:
         working-directory: android
         shell: bash
         run: |
-          apk=$(find app/build/outputs/apk/debug -maxdepth 1 -type f -name '*.apk' | head -n 1)
+          apk="app/build/outputs/apk/debug/app-debug.apk"
           sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
           aapt_bin=$(find "$sdk_root/build-tools" -type f -name aapt | sort -V | tail -n 1)
           test -n "$aapt_bin"
-          "$aapt_bin" dump badging "$apk" | grep -q 'launchable-activity:'
+          "$aapt_bin" dump badging "$apk" > /tmp/apk-badging.txt
+          grep 'launchable-activity:' /tmp/apk-badging.txt >/dev/null
 
       - name: Upload debug APK artifact
         uses: actions/upload-artifact@v4
@@ -124,8 +126,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
-          apk=$(find app/build/outputs/apk/debug -maxdepth 1 -type f -name 'app-debug.apk' | head -n 1)
-          test -n "$apk"
+          apk="app/build/outputs/apk/debug/app-debug.apk"
+          test -f "$apk"
           release_apk="PythonAcademy-1.0.3-debug.apk"
           cp "$apk" "$release_apk"
           if gh release view v1.0.3-debug >/dev/null 2>&1; then
