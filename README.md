@@ -4,11 +4,13 @@
 
 ## Что внутри
 
-- 13 последовательных тем: от первого `print` до класса, файлов, тестов, асинхронности и финального проекта.
-- Короткие уроки с примерами кода.
+- 24 последовательные темы: от первого `print` до API, dataclasses, Git и финального проекта.
+- 120 вопросов и 60 примеров кода с объяснениями и практическими заданиями.
+- Короткие уроки с примерами кода и разбором распространённых ошибок.
 - Практика после каждого урока: выбор варианта, несколько вариантов и текстовый ответ.
 - Мгновенная проверка ответов, объяснения и показ правильного варианта.
 - Сохранение пройденных уроков и лучших результатов.
+- Анимированные переходы, градиентный интерфейс и адаптация под мобильные экраны.
 - В Android-версии используется нативный Android UI и `SharedPreferences`; WebView не требуется.
 
 ## Браузерная версия
@@ -30,6 +32,7 @@ Android-проект находится в каталоге `android/`. Он и�
 ```bash
 python3 scripts/sync-android-assets.py
 node scripts/export-native-course.js
+node scripts/validate-course.js
 ```
 
 Для локальной сборки нужны JDK 17 и Android SDK 34:
@@ -59,6 +62,7 @@ android/                                             — нативный Androi
 android/app/src/main/assets/course.json              — данные для нативного UI
 scripts/sync-android-assets.py                       — копирование веб-ассетов
 scripts/export-native-course.js                      — экспорт курса в JSON
+scripts/validate-course.js                           — проверка структуры курса и синхронизации
 ```
 
 ## Проверка
@@ -68,5 +72,7 @@ node --check app.js
 node --check course-data.js
 node --check sw.js
 node --check scripts/export-native-course.js
+node --check scripts/validate-course.js
+node scripts/validate-course.js
 python3 -m py_compile scripts/sync-android-assets.py
 ```

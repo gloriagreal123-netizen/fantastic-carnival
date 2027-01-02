@@ -42,6 +42,18 @@
       {
         "type": "note",
         "text": "В курсе используются примеры для Python 3.10 и выше."
+      },
+      {
+        "type": "h",
+        "text": "Запускаем собственный скрипт"
+      },
+      {
+        "type": "code",
+        "code": "name = \"Аня\"\nprint(f\"Привет, {name}!\")\n\n# Измени имя и запусти файл ещё раз"
+      },
+      {
+        "type": "note",
+        "text": "Сохрани пример в hello.py и выполни python hello.py в терминале."
       }
     ],
     "quiz": [
@@ -64,6 +76,41 @@
           "print"
         ],
         "explanation": "Функция print выводит значения в консоль."
+      },
+      {
+        "type": "choice",
+        "question": "Что выведет f\"Привет, {name}!\" при name = \"Аня\"?",
+        "options": [
+          "Привет, Аня!",
+          "Привет, {name}!",
+          "Ошибку",
+          "name"
+        ],
+        "answer": 0,
+        "explanation": "Фигурные скобки в f-строке заменяются значением переменной."
+      },
+      {
+        "type": "text",
+        "question": "Какой символ начинает комментарий в Python?",
+        "placeholder": "Введи ответ",
+        "answers": [
+          "#"
+        ],
+        "explanation": "Символ # начинает комментарий; текст после него интерпретатор игнорирует."
+      },
+      {
+        "type": "multi",
+        "question": "Какие действия помогают лучше освоить первый урок?",
+        "options": [
+          "Сохранить пример в .py-файле",
+          "Запустить код и изменить его",
+          "Только прочитать синтаксис"
+        ],
+        "answers": [
+          0,
+          1
+        ],
+        "explanation": "Практика с запуском и экспериментами закрепляет материал быстрее."
       }
     ]
   },
@@ -104,6 +151,22 @@
       {
         "type": "note",
         "text": "Преобразование str в int работает, если строка содержит корректное число. Иначе возникнет ValueError."
+      },
+      {
+        "type": "h",
+        "text": "Преобразование типов на практике"
+      },
+      {
+        "type": "code",
+        "code": "price = \"19.90\"\nquantity = 3\ntotal = float(price) * quantity\nprint(f\"Итого: {total:.2f}\")"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "float(\"19.90\") превращает строку в число.",
+          "f-строка аккуратно форматирует результат.",
+          "Не забывай про возможный ValueError."
+        ]
       }
     ],
     "quiz": [
@@ -127,6 +190,241 @@
           "type"
         ],
         "explanation": "Функция type(obj) возвращает тип объекта."
+      },
+      {
+        "type": "choice",
+        "question": "Что вернёт float(\"3.5\")?",
+        "options": [
+          "3.5 типа float",
+          "Строку \"3.5\"",
+          "Целое 3",
+          "Ошибку"
+        ],
+        "answer": 0,
+        "explanation": "float преобразует строку в число с плавающей точкой."
+      },
+      {
+        "type": "text",
+        "question": "Какая встроенная функция возвращает длину строки?",
+        "placeholder": "Введи ответ",
+        "answers": [
+          "len"
+        ],
+        "explanation": "len(\"Python\") вернёт 6."
+      },
+      {
+        "type": "multi",
+        "question": "Какие встроенные коллекции изменяемы?",
+        "options": [
+          "list",
+          "dict",
+          "tuple",
+          "str"
+        ],
+        "answers": [
+          0,
+          1
+        ],
+        "explanation": "Список и словарь можно изменять, а кортеж и строку — нет."
+      }
+    ]
+  },
+  {
+    "id": "numbers",
+    "module": "Основы",
+    "title": "Числа и математика",
+    "description": "Работаем с целыми и дробными числами, делением, округлением и математическими функциями.",
+    "duration": "8 мин",
+    "tip": "Проверяй результат небольшого выражения прямо в интерактивном интерпретаторе.",
+    "sections": [
+      {
+        "type": "p",
+        "text": "Python различает целые числа int и числа с плавающей точкой float. Арифметические операторы работают с обоими типами."
+      },
+      {
+        "type": "h",
+        "text": "Деление и остаток"
+      },
+      {
+        "type": "code",
+        "code": "import math\n\nprice = 19.90\nquantity = 3\ntotal = price * quantity\n\nprint(total)          # 59.7\nprint(total // 2)     # 29.0\nprint(total % 2)      # 1.7\nprint(math.ceil(total))  # 60"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "// — деление с отбрасыванием дробной части.",
+          "% — остаток от деления.",
+          "** — возведение в степень.",
+          "round(number, digits) — округление до нужного количества знаков."
+        ]
+      },
+      {
+        "type": "note",
+        "text": "Из-за двоичного представления чисел 0.1 + 0.2 может дать 0.30000000000000004. Для отображения денег используй Decimal или аккуратное округление."
+      }
+    ],
+    "quiz": [
+      {
+        "type": "choice",
+        "question": "Чему равно 7 // 2?",
+        "options": [
+          "3",
+          "3.5",
+          "1",
+          "4"
+        ],
+        "answer": 0,
+        "explanation": "Целочисленное деление отбрасывает дробную часть: 7 // 2 = 3."
+      },
+      {
+        "type": "text",
+        "question": "Какая встроенная функция округляет число?",
+        "placeholder": "Введи ответ",
+        "answers": [
+          "round"
+        ],
+        "explanation": "round(3.14159, 2) вернёт 3.14."
+      },
+      {
+        "type": "choice",
+        "question": "Чему равен остаток 7 % 2?",
+        "options": [
+          "1",
+          "3",
+          "3.5",
+          "0"
+        ],
+        "answer": 0,
+        "explanation": "7 делится на 2 с остатком 1."
+      },
+      {
+        "type": "choice",
+        "question": "Что вернёт math.ceil(2.1)?",
+        "options": [
+          "3",
+          "2",
+          "2.1",
+          "2.0"
+        ],
+        "answer": 0,
+        "explanation": "ceil округляет число вверх до ближайшего целого."
+      },
+      {
+        "type": "multi",
+        "question": "Какие типы используются для чисел?",
+        "options": [
+          "int",
+          "float",
+          "str",
+          "list"
+        ],
+        "answers": [
+          0,
+          1
+        ],
+        "explanation": "int хранит целые числа, float — числа с плавающей точкой."
+      }
+    ]
+  },
+  {
+    "id": "strings",
+    "module": "Основы",
+    "title": "Строки и f-строки",
+    "description": "Форматируем текст, обращаемся к символам и используем полезные методы строк.",
+    "duration": "9 мин",
+    "tip": "f-строка — самый удобный способ вставить значения переменных в текст.",
+    "sections": [
+      {
+        "type": "p",
+        "text": "Строка str — последовательность символов. Python позволяет обращаться к отдельному символу по индексу и создавать новые строки методами."
+      },
+      {
+        "type": "h",
+        "text": "Форматирование текста"
+      },
+      {
+        "type": "code",
+        "code": "name = \"Аня\"\nage = 20\n\nprint(f\"{name} — {age} лет\")\nprint(f\"Следующий год: {age + 1}\")"
+      },
+      {
+        "type": "h",
+        "text": "Индексы и методы"
+      },
+      {
+        "type": "code",
+        "code": "word = \"Python\"\n\nprint(word[0])       # P\nprint(word[-1])      # n\nprint(word.upper())  # PYTHON\nprint(word.lower())  # python"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "len(text) — длина строки.",
+          "strip() — удаляет пробелы по краям.",
+          "split() — разбивает строку на части.",
+          "replace(old, new) — заменяет фрагменты текста."
+        ]
+      },
+      {
+        "type": "note",
+        "text": "Строки неизменяемы: методы вроде upper() возвращают новую строку, а исходную не меняют."
+      }
+    ],
+    "quiz": [
+      {
+        "type": "choice",
+        "question": "Что выведет print(f\"Hi, {name}!\") при name = \"Аня\"?",
+        "options": [
+          "Hi, Аня!",
+          "Hi, {name}!",
+          "Hi, name!",
+          "Ошибку"
+        ],
+        "answer": 0,
+        "explanation": "f-строка подставляет значение переменной name."
+      },
+      {
+        "type": "text",
+        "question": "Какой метод переводит строку в верхний регистр?",
+        "placeholder": "Введи ответ",
+        "answers": [
+          "upper"
+        ],
+        "explanation": "word.upper() возвращает новую строку в верхнем регистре."
+      },
+      {
+        "type": "choice",
+        "question": "Какой символ вернёт word[0] для word = \"Python\"?",
+        "options": [
+          "P",
+          "y",
+          "n",
+          "O"
+        ],
+        "answer": 0,
+        "explanation": "Индексация начинается с нуля, поэтому первый символ — P."
+      },
+      {
+        "type": "multi",
+        "question": "Какие методы принадлежат строкам?",
+        "options": [
+          "upper",
+          "split",
+          "append",
+          "pop"
+        ],
+        "answers": [
+          0,
+          1
+        ],
+        "explanation": "upper и split — методы str; append и pop — методы list."
+      },
+      {
+        "type": "text",
+        "question": "Какая функция возвращает количество символов в строке?",
+        "placeholder": "Введи ответ",
+        "answers": [
+          "len"
+        ],
+        "explanation": "len(\"Python\") вернёт 6."
       }
     ]
   },
@@ -169,6 +467,18 @@
       {
         "type": "note",
         "text": "Используй отступы в 4 пробела. Смешивание табов и пробелов может вызвать IndentationError."
+      },
+      {
+        "type": "h",
+        "text": "Пример с несколькими ветками"
+      },
+      {
+        "type": "code",
+        "code": "score = 85\n\nif score >= 90:\n    print(\"Отлично\")\nelif score >= 70:\n    print(\"Хорошо\")\nelse:\n    print(\"Попробуй ещё раз\")"
+      },
+      {
+        "type": "note",
+        "text": "Проверяй условия от более строгого к более общему."
       }
     ],
     "quiz": [
@@ -192,6 +502,39 @@
           "if"
         ],
         "explanation": "Условие начинается с ключевого слова if."
+      },
+      {
+        "type": "choice",
+        "question": "Какой результат у выражения True and False?",
+        "options": [
+          "False",
+          "True",
+          "None",
+          "Ошибку"
+        ],
+        "answer": 0,
+        "explanation": "and возвращает False, если хотя бы одно условие ложно."
+      },
+      {
+        "type": "text",
+        "question": "Какой оператор сравнивает два значения на равенство?",
+        "placeholder": "Введи ответ",
+        "answers": [
+          "=="
+        ],
+        "explanation": "Одинарный = используется для присваивания, а == — для сравнения."
+      },
+      {
+        "type": "choice",
+        "question": "Для чего нужен elif?",
+        "options": [
+          "Для добавления альтернативной ветки",
+          "Для создания функции",
+          "Для выхода из цикла",
+          "Для импорта модуля"
+        ],
+        "answer": 0,
+        "explanation": "elif проверяет следующее условие, если предыдущие были ложными."
       }
     ]
   },
@@ -231,6 +574,18 @@
       {
         "type": "note",
         "text": "Не изменяй элементы списка во время обычной итерации по нему — проще создать новый список."
+      },
+      {
+        "type": "h",
+        "text": "Цикл с диапазоном"
+      },
+      {
+        "type": "code",
+        "code": "for number in range(1, 6):\n    if number % 2 == 0:\n        print(f\"{number} — чётное\")\n    else:\n        print(f\"{number} — нечётное\")"
+      },
+      {
+        "type": "code",
+        "code": "words = [\"Python\", \"code\", \"fun\"]\nfor word in words:\n    print(word.upper())"
       }
     ],
     "quiz": [
@@ -254,6 +609,136 @@
           "break"
         ],
         "explanation": "break немедленно завершает ближайший цикл."
+      },
+      {
+        "type": "choice",
+        "question": "Что выведет цикл for number in range(2): print(number)?",
+        "options": [
+          "0, 1",
+          "1, 2",
+          "0, 1, 2",
+          "2, 1"
+        ],
+        "answer": 0,
+        "explanation": "range(2) выдаёт 0 и 1, не включая верхнюю границу."
+      },
+      {
+        "type": "text",
+        "question": "Какая инструкция пропускает текущую итерацию цикла?",
+        "placeholder": "Введи ответ",
+        "answers": [
+          "continue"
+        ],
+        "explanation": "continue переходит к следующей итерации."
+      },
+      {
+        "type": "multi",
+        "question": "Какие инструкции управляют выполнением цикла?",
+        "options": [
+          "break",
+          "continue",
+          "stop",
+          "exit"
+        ],
+        "answers": [
+          0,
+          1
+        ],
+        "explanation": "break завершает цикл, continue переходит к следующей итерации."
+      }
+    ]
+  },
+  {
+    "id": "comprehensions",
+    "module": "Структуры данных",
+    "title": "Генераторы списков",
+    "description": "Создаём списки коротко и читаемо с помощью comprehensions и условий.",
+    "duration": "8 мин",
+    "tip": "Если выражение становится длинным, лучше написать обычный цикл.",
+    "sections": [
+      {
+        "type": "p",
+        "text": "Генератор списка позволяет построить новый список из итерируемого объекта в одной строке. Он полезен для преобразования и фильтрации данных."
+      },
+      {
+        "type": "h",
+        "text": "Преобразование элементов"
+      },
+      {
+        "type": "code",
+        "code": "numbers = [1, 2, 3, 4, 5]\nsquares = [number ** 2 for number in numbers]\nprint(squares)  # [1, 4, 9, 16, 25]"
+      },
+      {
+        "type": "h",
+        "text": "Фильтрация"
+      },
+      {
+        "type": "code",
+        "code": "words = [\"Python\", \"code\", \"fun\"]\nlong_words = [word.upper() for word in words if len(word) > 3]\nprint(long_words)  # ['PYTHON', 'CODE']"
+      },
+      {
+        "type": "note",
+        "text": "Генератор списка использует квадратные скобки. Круглые скобки создают generator expression, который лениво выдаёт элементы."
+      }
+    ],
+    "quiz": [
+      {
+        "type": "choice",
+        "question": "Что вернёт [n * n for n in range(1, 4)]?",
+        "options": [
+          "[1, 4, 9]",
+          "[1, 2, 3]",
+          "[2, 4, 6]",
+          "[1, 4, 9, 16]"
+        ],
+        "answer": 0,
+        "explanation": "Для каждого n от 1 до 3 выражение n * n добавляется в список."
+      },
+      {
+        "type": "text",
+        "question": "Какое ключевое слово фильтрует элементы в генераторе списка?",
+        "placeholder": "Введи ответ",
+        "answers": [
+          "if"
+        ],
+        "explanation": "if len(word) > 3 оставляет только элементы, удовлетворяющие условию."
+      },
+      {
+        "type": "choice",
+        "question": "Как создать генератор выражения вместо списка?",
+        "options": [
+          "(n * n for n in numbers)",
+          "[n * n for n in numbers]",
+          "{n * n for n in numbers}",
+          "n * n for n in numbers"
+        ],
+        "answer": 0,
+        "explanation": "Круглые скобки создают generator expression."
+      },
+      {
+        "type": "multi",
+        "question": "Какие части есть в генераторе списка?",
+        "options": [
+          "Выражение для элемента",
+          "Итерируемый объект",
+          "Ключевое слово for",
+          "Обязательный return"
+        ],
+        "answers": [
+          0,
+          1,
+          2
+        ],
+        "explanation": "Генератор состоит из выражения, for и итерируемого объекта; return не нужен."
+      },
+      {
+        "type": "text",
+        "question": "Какая функция проверяет количество символов в слове?",
+        "placeholder": "Введи ответ",
+        "answers": [
+          "len"
+        ],
+        "explanation": "len(word) возвращает длину строки."
       }
     ]
   },
@@ -288,6 +773,18 @@
       {
         "type": "note",
         "text": "print показывает значение на экране, а return передаёт его обратно вызывающему коду."
+      },
+      {
+        "type": "h",
+        "text": "Функция с параметрами"
+      },
+      {
+        "type": "code",
+        "code": "def rectangle_area(width, height):\n    return width * height\n\nprint(rectangle_area(4, 3))  # 12"
+      },
+      {
+        "type": "note",
+        "text": "return завершает функцию и возвращает значение вызывающему коду."
       }
     ],
     "quiz": [
@@ -311,6 +808,138 @@
           "def"
         ],
         "explanation": "Функция объявляется ключевым словом def."
+      },
+      {
+        "type": "choice",
+        "question": "Что выведет print(add(2, 3)) для функции def add(a, b): return a + b?",
+        "options": [
+          "5",
+          "23",
+          "None",
+          "Ошибку"
+        ],
+        "answer": 0,
+        "explanation": "Функция складывает параметры и возвращает результат 5."
+      },
+      {
+        "type": "choice",
+        "question": "Что вернёт функция без инструкции return?",
+        "options": [
+          "None",
+          "0",
+          "Пустую строку",
+          "Ошибку"
+        ],
+        "answer": 0,
+        "explanation": "Если return не указан, функция возвращает None."
+      },
+      {
+        "type": "multi",
+        "question": "Какие преимущества имеют параметры по умолчанию?",
+        "options": [
+          "Меньше обязательных аргументов",
+          "Позволяют вызвать функцию с частью параметров",
+          "Меняют тип всех аргументов"
+        ],
+        "answers": [
+          0,
+          1
+        ],
+        "explanation": "Параметр со значением по умолчанию можно не передавать при вызове."
+      }
+    ]
+  },
+  {
+    "id": "args",
+    "module": "Функции",
+    "title": "Аргументы и значения по умолчанию",
+    "description": "Передаём параметры по имени, задаём значения по умолчанию и собираем дополнительные аргументы.",
+    "duration": "10 мин",
+    "tip": "Именованные аргументы делают вызов функции понятнее и менее подверженным ошибкам.",
+    "sections": [
+      {
+        "type": "p",
+        "text": "Функция может принимать обязательные параметры, параметры со значениями по умолчанию и дополнительные аргументы."
+      },
+      {
+        "type": "h",
+        "text": "Значения по умолчанию"
+      },
+      {
+        "type": "code",
+        "code": "def greet(name, greeting=\"Привет\"):\n    return f\"{greeting}, {name}!\"\n\nprint(greet(\"Аня\"))\nprint(greet(\"Аня\", greeting=\"Здравствуйте\"))"
+      },
+      {
+        "type": "h",
+        "text": "*args и **kwargs"
+      },
+      {
+        "type": "code",
+        "code": "def sum_all(*numbers):\n    return sum(numbers)\n\ndef show_user(**details):\n    return details\n\nprint(sum_all(1, 2, 3))\nprint(show_user(name=\"Аня\", age=20))"
+      },
+      {
+        "type": "note",
+        "text": "Не используй изменяемый список или словарь как значение по умолчанию. Лучше default=None и создать новый объект внутри функции."
+      }
+    ],
+    "quiz": [
+      {
+        "type": "choice",
+        "question": "Как вызвать greet(\"Аня\") с greeting по умолчанию?",
+        "options": [
+          "greet(\"Аня\")",
+          "greet(name=\"Аня\", greeting=None)",
+          "greet()",
+          "greet(greeting=\"Аня\")"
+        ],
+        "answer": 0,
+        "explanation": "name — обязательный параметр, а greeting получит значение по умолчанию."
+      },
+      {
+        "type": "text",
+        "question": "Какой символ собирает дополнительные позиционные аргументы в кортеж?",
+        "placeholder": "Введи ответ",
+        "answers": [
+          "*args"
+        ],
+        "explanation": "*args собирает оставшиеся позиционные аргументы."
+      },
+      {
+        "type": "choice",
+        "question": "Что делает show_user(name=\"Аня\")?",
+        "options": [
+          "Передаёт именованный аргумент",
+          "Создаёт глобальную переменную",
+          "Вызывает print",
+          "Импортирует модуль"
+        ],
+        "answer": 0,
+        "explanation": "Аргументы с именем попадают в kwargs как пары ключ-значение."
+      },
+      {
+        "type": "multi",
+        "question": "Какие виды аргументов существуют в Python?",
+        "options": [
+          "Позиционные",
+          "Именованные",
+          "С значениями по умолчанию",
+          "Обязательно статические"
+        ],
+        "answers": [
+          0,
+          1,
+          2
+        ],
+        "explanation": "Python поддерживает позиционные, именованные и параметры со значениями по умолчанию."
+      },
+      {
+        "type": "text",
+        "question": "Какая встроенная функция суммирует элементы итерируемого объекта?",
+        "placeholder": "Введи ответ",
+        "answers": [
+          "sum"
+        ],
+        "explanation": "sum([1, 2, 3]) вернёт 6."
       }
     ]
   },
@@ -350,6 +979,18 @@
       {
         "type": "note",
         "text": "Для перебора словаря используй person.items(), чтобы получить пары ключ и значение."
+      },
+      {
+        "type": "h",
+        "text": "Словарь в действии"
+      },
+      {
+        "type": "code",
+        "code": "user = {\"name\": \"Аня\", \"age\": 20}\nuser[\"city\"] = \"Москва\"\nprint(user.get(\"city\", \"Неизвестно\"))\nprint(user.keys())"
+      },
+      {
+        "type": "code",
+        "code": "fruits = [\"яблоко\", \"груша\"]\nfruits.append(\"слива\")\nprint(fruits[0])  # яблоко"
       }
     ],
     "quiz": [
@@ -380,6 +1021,143 @@
           3
         ],
         "explanation": "list, dict и set изменяемы; tuple — нет."
+      },
+      {
+        "type": "choice",
+        "question": "Как безопасно прочитать отсутствующий ключ user[\"city\"]?",
+        "options": [
+          "user.get(\"city\", \"Неизвестно\")",
+          "user[\"city\"]",
+          "user.pop(\"city\")",
+          "user.keys(\"city\")"
+        ],
+        "answer": 0,
+        "explanation": "get возвращает указанное значение по умолчанию вместо KeyError."
+      },
+      {
+        "type": "text",
+        "question": "Какой метод добавляет элемент в конец списка?",
+        "placeholder": "Введи ответ",
+        "answers": [
+          "append"
+        ],
+        "explanation": "items.append(\"новый элемент\") добавляет значение в конец."
+      },
+      {
+        "type": "multi",
+        "question": "Какие методы работают со списками?",
+        "options": [
+          "append",
+          "pop",
+          "add",
+          "discard"
+        ],
+        "answers": [
+          0,
+          1
+        ],
+        "explanation": "append и pop — методы list; add и discard относятся к set."
+      }
+    ]
+  },
+  {
+    "id": "tuples_sets",
+    "module": "Структуры данных",
+    "title": "Кортежи и множества",
+    "description": "Храним неизменяемые пары и уникальные значения с помощью tuple и set.",
+    "duration": "8 мин",
+    "tip": "Используй кортеж для фиксированной структуры данных, а множество — для уникальности.",
+    "sections": [
+      {
+        "type": "p",
+        "text": "Кортеж tuple похож на список, но после создания его элементы нельзя изменить. Множество set хранит только уникальные значения."
+      },
+      {
+        "type": "h",
+        "text": "Кортежи"
+      },
+      {
+        "type": "code",
+        "code": "point = (10, 20)\nx, y = point\nprint(x, y)  # 10 20"
+      },
+      {
+        "type": "h",
+        "text": "Множества"
+      },
+      {
+        "type": "code",
+        "code": "tags = {\"python\", \"code\"}\ntags.add(\"fun\")\ntags.discard(\"code\")\nprint(tags)\nprint(len(tags))"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "add(item) добавляет элемент, если его ещё нет.",
+          "discard(item) удаляет элемент без ошибки при отсутствии.",
+          "union и intersection находят объединение и пересечение."
+        ]
+      },
+      {
+        "type": "note",
+        "text": "Порядок элементов set не гарантирован. Если нужен порядок и уникальность, используй dict.fromkeys или отдельный список."
+      }
+    ],
+    "quiz": [
+      {
+        "type": "choice",
+        "question": "Можно ли изменить элемент кортежа после создания?",
+        "options": [
+          "Нет",
+          "Да, через append",
+          "Да, через update",
+          "Да, через pop"
+        ],
+        "answer": 0,
+        "explanation": "Кортеж неизменяем: его элементы нельзя заменить или удалить."
+      },
+      {
+        "type": "text",
+        "question": "Какой метод добавляет элемент в множество?",
+        "placeholder": "Введи ответ",
+        "answers": [
+          "add"
+        ],
+        "explanation": "tags.add(\"new\") добавляет уникальное значение."
+      },
+      {
+        "type": "choice",
+        "question": "Что вернёт len({\"a\", \"a\", \"b\"})?",
+        "options": [
+          "2",
+          "3",
+          "1",
+          "4"
+        ],
+        "answer": 0,
+        "explanation": "В множестве дубликаты удаляются, поэтому остаются a и b."
+      },
+      {
+        "type": "multi",
+        "question": "Какие методы работают с множествами?",
+        "options": [
+          "add",
+          "discard",
+          "append",
+          "pop"
+        ],
+        "answers": [
+          0,
+          1
+        ],
+        "explanation": "add и discard — методы set; append — метод list."
+      },
+      {
+        "type": "text",
+        "question": "Какая функция возвращает количество элементов в кортеже?",
+        "placeholder": "Введи ответ",
+        "answers": [
+          "len"
+        ],
+        "explanation": "len((10, 20)) вернёт 2."
       }
     ]
   },
@@ -418,6 +1196,18 @@
       {
         "type": "note",
         "text": "Не называй собственный файл math.py или random.py — он может скрыть стандартный модуль."
+      },
+      {
+        "type": "h",
+        "text": "Используем стандартную библиотеку"
+      },
+      {
+        "type": "code",
+        "code": "import math\n\nprint(math.sqrt(81))  # 9.0\nprint(math.pi)"
+      },
+      {
+        "type": "note",
+        "text": "from math import sqrt позволяет вызывать sqrt без префикса math."
       }
     ],
     "quiz": [
@@ -442,6 +1232,144 @@
           "python -m pip"
         ],
         "explanation": "Пакеты устанавливаются через pip, например python -m pip install requests."
+      },
+      {
+        "type": "choice",
+        "question": "Как подключить модуль math?",
+        "options": [
+          "import math",
+          "include math",
+          "using math",
+          "require math"
+        ],
+        "answer": 0,
+        "explanation": "import math загружает модуль и даёт доступ к math.sqrt."
+      },
+      {
+        "type": "choice",
+        "question": "Какой командой запускают Python-файл script.py?",
+        "options": [
+          "python script.py",
+          "python -m pip script.py",
+          "git script.py",
+          "pip script.py"
+        ],
+        "answer": 0,
+        "explanation": "Интерпретатор запускает файл командой python script.py."
+      },
+      {
+        "type": "choice",
+        "question": "Как импортировать только sqrt из math?",
+        "options": [
+          "from math import sqrt",
+          "import math.sqrt",
+          "from sqrt import math",
+          "include math.sqrt"
+        ],
+        "answer": 0,
+        "explanation": "from math import sqrt позволяет вызывать sqrt(81)."
+      }
+    ]
+  },
+  {
+    "id": "venv",
+    "module": "Экосистема",
+    "title": "Виртуальные окружения и pip",
+    "description": "Изолируем зависимости проекта, устанавливаем пакеты и сохраняем requirements.",
+    "duration": "9 мин",
+    "tip": "Каждый проект лучше запускать в собственном виртуальном окружении.",
+    "sections": [
+      {
+        "type": "p",
+        "text": "Виртуальное окружение изолирует зависимости одного проекта от других. Это помогает избежать конфликтов версий пакетов."
+      },
+      {
+        "type": "h",
+        "text": "Создание окружения"
+      },
+      {
+        "type": "code",
+        "code": "python -m venv .venv\n\n# macOS / Linux\nsource .venv/bin/activate\n\n# Windows PowerShell\n.venv\\Scripts\\Activate.ps1"
+      },
+      {
+        "type": "h",
+        "text": "Установка и сохранение пакетов"
+      },
+      {
+        "type": "code",
+        "code": "python -m pip install requests\npython -m pip freeze > requirements.txt"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "venv создаёт изолированную среду.",
+          "pip устанавливает пакеты.",
+          "requirements.txt фиксирует зависимости проекта."
+        ]
+      },
+      {
+        "type": "note",
+        "text": "Папку .venv не нужно добавлять в Git. В requirements.txt сохраняй только зависимости, необходимые проекту."
+      }
+    ],
+    "quiz": [
+      {
+        "type": "choice",
+        "question": "Зачем нужен venv?",
+        "options": [
+          "Изолировать зависимости проекта",
+          "Создать графический интерфейс",
+          "Скомпилировать Python в exe",
+          "Удалить все пакеты"
+        ],
+        "answer": 0,
+        "explanation": "venv отделяет зависимости проекта от других проектов."
+      },
+      {
+        "type": "text",
+        "question": "Какой инструмент устанавливает пакеты?",
+        "placeholder": "Введи ответ",
+        "answers": [
+          "pip",
+          "python -m pip"
+        ],
+        "explanation": "python -m pip install requests устанавливает requests."
+      },
+      {
+        "type": "choice",
+        "question": "Как активировать виртуальное окружение в Linux?",
+        "options": [
+          "source .venv/bin/activate",
+          "python .venv/install",
+          "pip activate",
+          "git activate"
+        ],
+        "answer": 0,
+        "explanation": "source активирует окружение в текущем терминале."
+      },
+      {
+        "type": "multi",
+        "question": "Какие команды относятся к работе с зависимостями?",
+        "options": [
+          "python -m venv .venv",
+          "python -m pip install requests",
+          "python script.py",
+          "git commit"
+        ],
+        "answers": [
+          0,
+          1
+        ],
+        "explanation": "venv создаёт среду, pip устанавливает пакеты."
+      },
+      {
+        "type": "text",
+        "question": "Какой файл часто содержит список зависимостей?",
+        "placeholder": "Введи ответ",
+        "answers": [
+          "requirements.txt"
+        ],
+        "explanation": "requirements.txt позволяет восстановить зависимости проекта."
       }
     ]
   },
@@ -481,6 +1409,22 @@
       {
         "type": "note",
         "text": "Пустой except без указания типа скрывает слишком много ошибок. Указывай конкретный класс исключения."
+      },
+      {
+        "type": "h",
+        "text": "Обрабатываем конкретную ошибку"
+      },
+      {
+        "type": "code",
+        "code": "try:\n    age = int(input(\"Возраст: \"))\nexcept ValueError:\n    print(\"Нужно ввести целое число\")"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "ValueError — значение имеет неверный формат.",
+          "TypeError — операция применена к неподходящему типу.",
+          "KeyError — ключа нет в словаре."
+        ]
       }
     ],
     "quiz": [
@@ -504,6 +1448,143 @@
           "except"
         ],
         "explanation": "Блок обработки начинается с except."
+      },
+      {
+        "type": "choice",
+        "question": "Какое исключение возникнет при делении на ноль?",
+        "options": [
+          "ZeroDivisionError",
+          "ValueError",
+          "KeyError",
+          "TypeError"
+        ],
+        "answer": 0,
+        "explanation": "Деление целого числа на ноль вызывает ZeroDivisionError."
+      },
+      {
+        "type": "text",
+        "question": "Какое исключение возникнет при вызове len(42)?",
+        "placeholder": "Введи ответ",
+        "answers": [
+          "TypeError"
+        ],
+        "explanation": "len ожидает объект с длиной, а целое число её не имеет."
+      },
+      {
+        "type": "multi",
+        "question": "Какие действия помогают обработать ошибку?",
+        "options": [
+          "try/except",
+          "Записать сообщение в лог",
+          "Пропустить все ошибки без проверки"
+        ],
+        "answers": [
+          0,
+          1
+        ],
+        "explanation": "Обработка и логирование помогают понять проблему, не скрывая её бесследно."
+      }
+    ]
+  },
+  {
+    "id": "debugging",
+    "module": "Качество кода",
+    "title": "Отладка и логи",
+    "description": "Находим ошибки с помощью traceback, logging и постепенной проверки программы.",
+    "duration": "10 мин",
+    "tip": "Читай traceback снизу вверх: последняя строка обычно показывает место ошибки.",
+    "sections": [
+      {
+        "type": "p",
+        "text": "Отладка — это систематический способ найти причину неправильного поведения. Traceback показывает стек вызовов, а logging помогает записывать важные события."
+      },
+      {
+        "type": "h",
+        "text": "Логирование"
+      },
+      {
+        "type": "code",
+        "code": "import logging\n\nlogging.basicConfig(level=logging.INFO)\nlogging.info(\"Запуск программы\")\nlogging.debug(\"Значение: %s\", value)"
+      },
+      {
+        "type": "h",
+        "text": "Проверка ошибок"
+      },
+      {
+        "type": "code",
+        "code": "try:\n    result = 10 / divisor\nexcept ZeroDivisionError:\n    logging.exception(\"Не удалось разделить\")\n    raise"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Прочитай последнюю строку traceback.",
+          "Проверь типы и граничные значения.",
+          "Добавь небольшие проверки и тесты.",
+          "Не оставляй лишние print в production."
+        ]
+      },
+      {
+        "type": "note",
+        "text": "logging.exception сохраняет полный traceback, что особенно полезно при обработке исключения."
+      }
+    ],
+    "quiz": [
+      {
+        "type": "choice",
+        "question": "Какой модуль используется для логирования?",
+        "options": [
+          "logging",
+          "debug",
+          "trace",
+          "errors"
+        ],
+        "answer": 0,
+        "explanation": "logging позволяет настраивать уровень и место вывода сообщений."
+      },
+      {
+        "type": "text",
+        "question": "Какой метод записывает сообщение с полной информацией об исключении?",
+        "placeholder": "Введи ответ",
+        "answers": [
+          "logging.exception"
+        ],
+        "explanation": "logging.exception вызывается внутри except."
+      },
+      {
+        "type": "choice",
+        "question": "Что показывает traceback?",
+        "options": [
+          "Стек вызовов и место ошибки",
+          "Содержимое всех файлов",
+          "Скорость сети",
+          "Версию Git"
+        ],
+        "answer": 0,
+        "explanation": "Traceback помогает отследить цепочку вызовов до ошибки."
+      },
+      {
+        "type": "multi",
+        "question": "Какие действия помогают отладить программу?",
+        "options": [
+          "Прочитать traceback",
+          "Проверить граничные значения",
+          "Игнорировать все предупреждения"
+        ],
+        "answers": [
+          0,
+          1
+        ],
+        "explanation": "Traceback и проверка граничных значений дают конкретную информацию."
+      },
+      {
+        "type": "text",
+        "question": "Какой уровень логирования подходит для подробной диагностики?",
+        "placeholder": "Введи ответ",
+        "answers": [
+          "DEBUG",
+          "debug"
+        ],
+        "explanation": "DEBUG — самый подробный уровень для технической информации."
       }
     ]
   },
@@ -538,6 +1619,18 @@
       {
         "type": "note",
         "text": "Режим \"w\" перезаписывает файл. Для добавления текста без удаления старого содержимого используй \"a\"."
+      },
+      {
+        "type": "h",
+        "text": "Читаем и сохраняем JSON"
+      },
+      {
+        "type": "code",
+        "code": "import json\n\ndata = {\"name\": \"Аня\", \"skills\": [\"Python\"]}\nwith open(\"user.json\", \"w\", encoding=\"utf-8\") as file:\n    json.dump(data, file, ensure_ascii=False)\n\nwith open(\"user.json\", encoding=\"utf-8\") as file:\n    loaded = json.load(file)"
+      },
+      {
+        "type": "note",
+        "text": "with закрывает файл автоматически, даже если возникнет ошибка."
       }
     ],
     "quiz": [
@@ -561,6 +1654,134 @@
           "json"
         ],
         "explanation": "JSON — текстовый формат для обмена структурированными данными."
+      },
+      {
+        "type": "choice",
+        "question": "Какая функция читает JSON из файла?",
+        "options": [
+          "json.load",
+          "json.dump",
+          "csv.Reader",
+          "pathlib.Path"
+        ],
+        "answer": 0,
+        "explanation": "json.load восстанавливает данные из файла."
+      },
+      {
+        "type": "text",
+        "question": "Какой метод сериализует объект в JSON?",
+        "placeholder": "Введи ответ",
+        "answers": [
+          "json.dump"
+        ],
+        "explanation": "json.dump записывает объект в JSON-формат."
+      },
+      {
+        "type": "choice",
+        "question": "Какой encoding лучше использовать для русских текстов?",
+        "options": [
+          "UTF-8",
+          "ASCII",
+          "UTF-16 без необходимости",
+          "Latin-1"
+        ],
+        "answer": 0,
+        "explanation": "UTF-8 поддерживает русские символы и является стандартным выбором."
+      }
+    ]
+  },
+  {
+    "id": "data_formats",
+    "module": "Данные",
+    "title": "CSV, даты и pathlib",
+    "description": "Работаем с табличными данными, датами и путями стандартной библиотеки.",
+    "duration": "12 мин",
+    "tip": "Для CSV используй csv.DictReader, а для путей — pathlib вместо склеивания строк.",
+    "sections": [
+      {
+        "type": "p",
+        "text": "Стандартная библиотека Python позволяет работать с CSV, датами и файловыми путями без дополнительных пакетов."
+      },
+      {
+        "type": "h",
+        "text": "Чтение CSV"
+      },
+      {
+        "type": "code",
+        "code": "import csv\n\nwith open(\"students.csv\", encoding=\"utf-8\", newline=\"\") as file:\n    for row in csv.DictReader(file):\n        print(row[\"name\"], row[\"score\"])"
+      },
+      {
+        "type": "h",
+        "text": "Даты и пути"
+      },
+      {
+        "type": "code",
+        "code": "from datetime import date\nfrom pathlib import Path\n\ntoday = date.today()\nfolder = Path(\"data\")\nfile = folder / \"notes.txt\"\nprint(today, file)"
+      },
+      {
+        "type": "note",
+        "text": "При работе с CSV открывай файл с newline=\"\" и encoding=\"utf-8\"."
+      }
+    ],
+    "quiz": [
+      {
+        "type": "choice",
+        "question": "Какой класс читает CSV с именованными колонками?",
+        "options": [
+          "csv.DictReader",
+          "csv.Writer",
+          "json.dump",
+          "pathlib.Path"
+        ],
+        "answer": 0,
+        "explanation": "DictReader создаёт словарь для каждой строки."
+      },
+      {
+        "type": "text",
+        "question": "Какой модуль предоставляет класс date?",
+        "placeholder": "Введи ответ",
+        "answers": [
+          "datetime"
+        ],
+        "explanation": "from datetime import date импортирует класс даты."
+      },
+      {
+        "type": "choice",
+        "question": "Какой объект представляет путь к файлу?",
+        "options": [
+          "pathlib.Path",
+          "csv.Reader",
+          "datetime.date",
+          "json.JSON"
+        ],
+        "answer": 0,
+        "explanation": "Path удобно объединяет части пути с помощью оператора /."
+      },
+      {
+        "type": "multi",
+        "question": "Какие модули входят в стандартную библиотеку?",
+        "options": [
+          "csv",
+          "datetime",
+          "pathlib",
+          "requests"
+        ],
+        "answers": [
+          0,
+          1,
+          2
+        ],
+        "explanation": "csv, datetime и pathlib входят в стандартную библиотеку; requests — внешний пакет."
+      },
+      {
+        "type": "text",
+        "question": "Какой класс DictReader создаёт для каждой строки?",
+        "placeholder": "Введи ответ",
+        "answers": [
+          "dict",
+          "словарь"
+        ],
+        "explanation": "Каждая строка представляется словарём с ключами колонок."
       }
     ]
   },
@@ -600,6 +1821,18 @@
       {
         "type": "note",
         "text": "Для простых данных можно также использовать dataclasses.dataclass — он уменьшает шаблонный код."
+      },
+      {
+        "type": "h",
+        "text": "Класс с конструктором"
+      },
+      {
+        "type": "code",
+        "code": "class Student:\n    def __init__(self, name):\n        self.name = name\n        self.grades = []\n\n    def add_grade(self, grade):\n        self.grades.append(grade)"
+      },
+      {
+        "type": "note",
+        "text": "self — ссылка на конкретный объект, а не глобальная переменная."
       }
     ],
     "quiz": [
@@ -623,6 +1856,138 @@
           "class"
         ],
         "explanation": "Класс объявляется ключевым словом class."
+      },
+      {
+        "type": "choice",
+        "question": "Какой метод автоматически вызывается при создании объекта?",
+        "options": [
+          "__init__",
+          "__start__",
+          "__main__",
+          "__create__"
+        ],
+        "answer": 0,
+        "explanation": "__init__ инициализирует новый объект."
+      },
+      {
+        "type": "choice",
+        "question": "Что создаёт вызов Student(\"Аня\")?",
+        "options": [
+          "Объект класса Student",
+          "Новый модуль",
+          "Функцию без данных",
+          "Класс без объекта"
+        ],
+        "answer": 0,
+        "explanation": "Вызов класса создаёт конкретный экземпляр — объект."
+      },
+      {
+        "type": "multi",
+        "question": "Какие методы можно определить внутри класса?",
+        "options": [
+          "__init__",
+          "greet",
+          "print",
+          "import"
+        ],
+        "answers": [
+          0,
+          1
+        ],
+        "explanation": "Методы класса объявляются внутри его тела; print и import — отдельные инструкции."
+      }
+    ]
+  },
+  {
+    "id": "dataclasses",
+    "module": "Объекты",
+    "title": "Dataclasses и типизация",
+    "description": "Уменьшаем boilerplate классов с dataclass и добавляем подсказки типов.",
+    "duration": "10 мин",
+    "tip": "Type hints помогают читать код и находить ошибки до запуска.",
+    "sections": [
+      {
+        "type": "p",
+        "text": "Dataclass автоматически создаёт методы инициализации, сравнения и представления для класса с полями."
+      },
+      {
+        "type": "h",
+        "text": "Класс задачи"
+      },
+      {
+        "type": "code",
+        "code": "from dataclasses import dataclass\n\n@dataclass\nclass Task:\n    title: str\n    done: bool = False\n\ntask = Task(\"Изучить Python\")\nprint(task)"
+      },
+      {
+        "type": "h",
+        "text": "Подсказки типов"
+      },
+      {
+        "type": "code",
+        "code": "def add(a: int, b: int) -> int:\n    return a + b\n\nprint(add(2, 3))"
+      },
+      {
+        "type": "note",
+        "text": "Type hints — это подсказки для человека и инструментов, а не обязательная проверка во время выполнения."
+      }
+    ],
+    "quiz": [
+      {
+        "type": "choice",
+        "question": "Что делает декоратор @dataclass?",
+        "options": [
+          "Автоматизирует стандартные методы класса",
+          "Создаёт веб-страницу",
+          "Запускает тесты",
+          "Импортирует модуль"
+        ],
+        "answer": 0,
+        "explanation": "dataclass генерирует init, repr и другие стандартные методы."
+      },
+      {
+        "type": "text",
+        "question": "Какой декоратор упрощает описание класса данных?",
+        "placeholder": "Введи ответ",
+        "answers": [
+          "dataclass",
+          "@dataclass"
+        ],
+        "explanation": "from dataclasses import dataclass позволяет использовать @dataclass."
+      },
+      {
+        "type": "choice",
+        "question": "Что означает а: int в объявлении функции?",
+        "options": [
+          "Подсказку типа для параметра a",
+          "Обязательное преобразование во время выполнения",
+          "Создание глобальной переменной",
+          "Ошибку синтаксиса"
+        ],
+        "answer": 0,
+        "explanation": "Аннотация описывает ожидаемый тип параметра."
+      },
+      {
+        "type": "multi",
+        "question": "Какие преимущества дают dataclasses?",
+        "options": [
+          "Меньше boilerplate",
+          "Автоматический repr",
+          "Автоматическая проверка всех значений"
+        ],
+        "answers": [
+          0,
+          1
+        ],
+        "explanation": "Dataclass упрощает класс, но не заменяет валидацию данных."
+      },
+      {
+        "type": "text",
+        "question": "Какой символ используется для указания типа возвращаемого значения?",
+        "placeholder": "Введи ответ",
+        "answers": [
+          "->"
+        ],
+        "explanation": "Пример: def add(a: int, b: int) -> int."
       }
     ]
   },
@@ -666,6 +2031,18 @@
       {
         "type": "note",
         "text": "Для изоляции зависимостей проекта используй venv и зафиксируй версии пакетов в requirements.txt."
+      },
+      {
+        "type": "h",
+        "text": "Маленький тест"
+      },
+      {
+        "type": "code",
+        "code": "def is_even(number):\n    return number % 2 == 0\n\nassert is_even(4)\nassert not is_even(3)"
+      },
+      {
+        "type": "note",
+        "text": "Для проекта удобнее использовать pytest: функции test_* автоматически находят тесты."
       }
     ],
     "quiz": [
@@ -689,6 +2066,145 @@
           "pytest"
         ],
         "explanation": "pytest автоматически находит и запускает тесты."
+      },
+      {
+        "type": "choice",
+        "question": "Что делает assert is_even(4)?",
+        "options": [
+          "Проверяет условие и падает при ложном результате",
+          "Выводит число 4",
+          "Создаёт функцию",
+          "Останавливает интерпретатор всегда"
+        ],
+        "answer": 0,
+        "explanation": "assert полезен для проверок и тестовых сценариев."
+      },
+      {
+        "type": "text",
+        "question": "Каким префиксом обычно начинаются тестовые функции в pytest?",
+        "placeholder": "Введи ответ",
+        "answers": [
+          "test_"
+        ],
+        "explanation": "pytest автоматически находит функции с префиксом test_."
+      },
+      {
+        "type": "multi",
+        "question": "Какие практики делают код чище?",
+        "options": [
+          "Осмысленные имена",
+          "Небольшие функции",
+          "Тесты для важных случаев"
+        ],
+        "answers": [
+          0,
+          1,
+          2
+        ],
+        "explanation": "Читаемость, маленькие функции и тесты упрощают изменение кода."
+      }
+    ]
+  },
+  {
+    "id": "git",
+    "module": "Качество кода",
+    "title": "Git и командная работа",
+    "description": "Сохраняем версии кода, работаем с ветками и синхронизируем изменения.",
+    "duration": "11 мин",
+    "tip": "Делай небольшие commit с понятным описанием изменения.",
+    "sections": [
+      {
+        "type": "p",
+        "text": "Git сохраняет историю изменений и позволяет параллельно работать над разными частями проекта."
+      },
+      {
+        "type": "h",
+        "text": "Базовый рабочий процесс"
+      },
+      {
+        "type": "code",
+        "code": "git status\ngit add app.py\ngit commit -m \"Добавить обработку ошибок\"\ngit push"
+      },
+      {
+        "type": "h",
+        "text": "Ветки"
+      },
+      {
+        "type": "code",
+        "code": "git switch -c feature/tests\n# работа над тестами\ngit switch main\ngit merge feature/tests"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "status показывает изменения.",
+          "add добавляет файлы в staging area.",
+          "commit сохраняет снимок изменений.",
+          "pull получает изменения из удалённого репозитория."
+        ]
+      },
+      {
+        "type": "note",
+        "text": "Не добавляй в Git пароли, токены и файлы .venv. Используй .gitignore для служебных файлов."
+      }
+    ],
+    "quiz": [
+      {
+        "type": "choice",
+        "question": "Какая команда сохраняет изменения в локальной истории?",
+        "options": [
+          "git commit",
+          "git push",
+          "git clone",
+          "git status"
+        ],
+        "answer": 0,
+        "explanation": "commit создаёт снимок изменений в локальном репозитории."
+      },
+      {
+        "type": "text",
+        "question": "Какая команда показывает состояние рабочего каталога?",
+        "placeholder": "Введи ответ",
+        "answers": [
+          "git status",
+          "status"
+        ],
+        "explanation": "git status показывает изменённые и непроиндексированные файлы."
+      },
+      {
+        "type": "choice",
+        "question": "Для чего нужна ветка?",
+        "options": [
+          "Для независимой работы над изменениями",
+          "Для удаления репозитория",
+          "Для установки Python",
+          "Для создания APK"
+        ],
+        "answer": 0,
+        "explanation": "Ветка позволяет изолировать изменения от основной линии разработки."
+      },
+      {
+        "type": "multi",
+        "question": "Какие практики полезны при работе с Git?",
+        "options": [
+          "Небольшие commit",
+          "Понятные сообщения",
+          "Публикация токенов в коде"
+        ],
+        "answers": [
+          0,
+          1
+        ],
+        "explanation": "Маленькие commit и понятные сообщения упрощают review."
+      },
+      {
+        "type": "text",
+        "question": "Какая команда получает изменения из удалённого репозитория?",
+        "placeholder": "Введи ответ",
+        "answers": [
+          "git pull",
+          "pull"
+        ],
+        "explanation": "git pull загружает и объединяет удалённые изменения."
       }
     ]
   },
@@ -732,6 +2248,18 @@
       {
         "type": "note",
         "text": "Для задач, ограниченных процессором, обычно эффективнее multiprocessing или оптимизация алгоритма."
+      },
+      {
+        "type": "h",
+        "text": "Асинхронный пример"
+      },
+      {
+        "type": "code",
+        "code": "import asyncio\n\nasync def greet():\n    await asyncio.sleep(1)\n    return \"Привет\"\n\nprint(asyncio.run(greet()))"
+      },
+      {
+        "type": "note",
+        "text": "async def создаёт корутину, await приостанавливает её без блокировки всего потока."
       }
     ],
     "quiz": [
@@ -755,6 +2283,147 @@
           "asyncio"
         ],
         "explanation": "Функция asyncio.run запускает главную корутину."
+      },
+      {
+        "type": "choice",
+        "question": "Как объявить асинхронную функцию?",
+        "options": [
+          "async def",
+          "def async",
+          "await def",
+          "async function"
+        ],
+        "answer": 0,
+        "explanation": "async def объявляет корутину."
+      },
+      {
+        "type": "multi",
+        "question": "Какие ключевые слова участвуют в асинхронном коде?",
+        "options": [
+          "async",
+          "await",
+          "def",
+          "class"
+        ],
+        "answers": [
+          0,
+          1,
+          2
+        ],
+        "explanation": "async и def объявляют корутину, await ожидает результат асинхронной операции."
+      },
+      {
+        "type": "multi",
+        "question": "Когда особенно полезен asyncio?",
+        "options": [
+          "Много сетевых запросов",
+          "Независимые ожидающие операции",
+          "Замена каждого CPU-расчёта"
+        ],
+        "answers": [
+          0,
+          1
+        ],
+        "explanation": "asyncio хорошо подходит для задач ввода-вывода с ожиданием."
+      }
+    ]
+  },
+  {
+    "id": "apis",
+    "module": "Современный Python",
+    "title": "API и HTTP-запросы",
+    "description": "Получаем JSON с удалённого сервера и правильно обрабатываем ошибки запросов.",
+    "duration": "12 мин",
+    "tip": "Всегда указывай timeout и проверяй HTTP-статус перед разбором ответа.",
+    "sections": [
+      {
+        "type": "p",
+        "text": "HTTP API позволяет программе обмениваться данными с удалённым сервисом. Для запросов часто используют пакет requests."
+      },
+      {
+        "type": "h",
+        "text": "Безопасный GET-запрос"
+      },
+      {
+        "type": "code",
+        "code": "import requests\n\nresponse = requests.get(\n    \"https://api.example.com/items\",\n    timeout=10\n)\nresponse.raise_for_status()\ndata = response.json()\nprint(data)"
+      },
+      {
+        "type": "h",
+        "text": "HTTP-статусы"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "200 — успех.",
+          "400 — некорректный запрос.",
+          "404 — ресурс не найден.",
+          "500 — ошибка сервера."
+        ]
+      },
+      {
+        "type": "note",
+        "text": "Не храни API-ключи в исходном коде. Используй переменные окружения и не публикуй секретные значения."
+      }
+    ],
+    "quiz": [
+      {
+        "type": "choice",
+        "question": "Какой пакет часто используют для HTTP-запросов?",
+        "options": [
+          "requests",
+          "sqlite3",
+          "unittest",
+          "csv"
+        ],
+        "answer": 0,
+        "explanation": "requests упрощает отправку HTTP-запросов и разбор ответов."
+      },
+      {
+        "type": "text",
+        "question": "Какой параметр requests.get ограничивает время ожидания?",
+        "placeholder": "Введи ответ",
+        "answers": [
+          "timeout",
+          "time"
+        ],
+        "explanation": "timeout=10 завершает ожидание после 10 секунд."
+      },
+      {
+        "type": "choice",
+        "question": "Что означает HTTP 404?",
+        "options": [
+          "Ресурс не найден",
+          "Успешный ответ",
+          "Ошибка аутентификации",
+          "Некорректный JSON"
+        ],
+        "answer": 0,
+        "explanation": "404 сообщает, что запрошенный ресурс не найден."
+      },
+      {
+        "type": "multi",
+        "question": "Какие практики безопасны при работе с API?",
+        "options": [
+          "Указать timeout",
+          "Проверить HTTP-статус",
+          "Публиковать API-ключ в Git"
+        ],
+        "answers": [
+          0,
+          1
+        ],
+        "explanation": "Timeout и проверка статуса делают запрос надёжнее; секрет не должен попадать в репозиторий."
+      },
+      {
+        "type": "text",
+        "question": "Какой метод проверяет статус ответа и вызывает исключение при ошибке?",
+        "placeholder": "Введи ответ",
+        "answers": [
+          "raise_for_status",
+          "response.raise_for_status"
+        ],
+        "explanation": "response.raise_for_status() помогает обработать HTTP-ошибки."
       }
     ]
   },
@@ -795,6 +2464,18 @@
       {
         "type": "note",
         "text": "После проекта продолжи с веб-фреймворка, работы с API, анализа данных или создания собственного пакета."
+      },
+      {
+        "type": "h",
+        "text": "Добавляем сохранение задач"
+      },
+      {
+        "type": "code",
+        "code": "import json\n\ndef save_tasks(tasks, path=\"tasks.json\"):\n    with open(path, \"w\", encoding=\"utf-8\") as file:\n        json.dump(tasks, file, ensure_ascii=False, indent=2)"
+      },
+      {
+        "type": "note",
+        "text": "Отдели сохранение и загрузку от интерфейса — так проект проще тестировать."
       }
     ],
     "quiz": [
@@ -819,6 +2500,38 @@
           "py"
         ],
         "explanation": "Python-скрипты обычно сохраняют с расширением .py."
+      },
+      {
+        "type": "choice",
+        "question": "Какой формат удобен для сохранения списка задач?",
+        "options": [
+          "JSON",
+          "Только бинарный exe",
+          "HTML-таблица",
+          "Звуковой файл"
+        ],
+        "answer": 0,
+        "explanation": "JSON позволяет сохранить структурированные данные в текстовом виде."
+      },
+      {
+        "type": "text",
+        "question": "Какая функция добавляет номера при переборе списка?",
+        "placeholder": "Введи ответ",
+        "answers": [
+          "enumerate"
+        ],
+        "explanation": "enumerate(tasks, start=1) возвращает пары индекс и элемент."
+      },
+      {
+        "type": "choice",
+        "question": "Какой тест проверит добавление задачи?",
+        "options": [
+          "Тест, который вызывает add_task и проверяет содержимое списка",
+          "Тест без вызова кода",
+          "Тест, который только читает описание"
+        ],
+        "answer": 0,
+        "explanation": "Хороший тест проверяет результат конкретной операции."
       }
     ]
   }

@@ -14,6 +14,8 @@
     courseSearch: $("#courseSearch"),
     sidebarProgressText: $("#sidebarProgressText"),
     sidebarProgressBar: $("#sidebarProgressBar"),
+    lessonCount: $("#lessonCount"),
+    questionCount: $("#questionCount"),
     resetProgressBtn: $("#resetProgressBtn"),
     topbarTitle: $("#topbarTitle"),
     topNavButtons: $$(".top-nav-button"),
@@ -25,6 +27,7 @@
     lessonTitle: $("#lessonTitle"),
     lessonDescription: $("#lessonDescription"),
     lessonDuration: $("#lessonDuration"),
+    lessonQuestionCount: $("#lessonQuestionCount"),
     lessonStatus: $("#lessonStatus"),
     lessonContent: $("#lessonContent"),
     lessonTip: $("#lessonTip"),
@@ -101,6 +104,19 @@
     return Math.round((state.completed.length / course.length) * 100);
   }
 
+  function getQuestionCount() {
+    return course.reduce((total, lesson) => total + (lesson.quiz?.length || 0), 0);
+  }
+
+  function questionsLabel(count) {
+    const lastTwo = count % 100;
+    const last = count % 10;
+    if (lastTwo >= 11 && lastTwo <= 19) return "вопросов";
+    if (last === 1) return "вопрос";
+    if (last >= 2 && last <= 4) return "вопроса";
+    return "вопросов";
+  }
+
   function getAverageScore() {
     const scores = Object.values(state.scores).filter((score) => Number.isFinite(Number(score)));
     if (!scores.length) return 0;
@@ -154,6 +170,8 @@
   function renderProgress() {
     const percent = getProgressPercent();
     const completedCount = state.completed.length;
+    if (elements.lessonCount) elements.lessonCount.textContent = course.length;
+    if (elements.questionCount) elements.questionCount.textContent = getQuestionCount();
     elements.sidebarProgressText.textContent = `${completedCount} из ${course.length}`;
     elements.sidebarProgressBar.style.width = `${percent}%`;
     elements.progressPercent.textContent = `${percent}%`;
@@ -252,6 +270,14 @@
     elements.nextLesson.disabled = currentLessonIndex === course.length - 1;
   }
 
+  function replayAnimation(element, className) {
+    if (!element) return;
+    element.classList.remove(className);
+    // Перезапускаем CSS-анимацию при смене урока.
+    void element.offsetWidth;
+    element.classList.add(className);
+  }
+
   function renderLesson(index, shouldScroll = true) {
     if (index < 0 || index >= course.length) return;
     currentLessonIndex = index;
@@ -261,6 +287,9 @@
     elements.lessonTitle.textContent = lesson.title;
     elements.lessonDescription.textContent = lesson.description;
     elements.lessonDuration.textContent = lesson.duration;
+    if (elements.lessonQuestionCount) {
+      elements.lessonQuestionCount.textContent = `${lesson.quiz.length} ${questionsLabel(lesson.quiz.length)}`;
+    }
     elements.lessonTip.textContent = lesson.tip;
     elements.lessonContent.innerHTML = renderSections(lesson.sections);
     document.title = `${lesson.title} — Python Академия`;
@@ -271,6 +300,7 @@
     renderSidebar();
     renderProgress();
     renderProgressView();
+    replayAnimation(elements.courseView, "lesson-transition");
 
     if (shouldScroll) window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -397,6 +427,7 @@
     renderProgress();
     renderProgressView();
     showToast(isPerfect ? "Урок завершён — отличный результат!" : `Результат: ${correctCount} из ${lesson.quiz.length}`);
+    if (isPerfect) celebrate();
   }
 
   function markLessonComplete() {
@@ -422,6 +453,24 @@
     renderProgressView();
     updateLessonControls();
     showToast("Прогресс сброшен");
+  }
+
+  function celebrate() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const layer = document.createElement("div");
+    layer.className = "confetti-layer";
+    layer.setAttribute("aria-hidden", "true");
+    const colors = ["#6c5ce7", "#159b8a", "#f2b84b", "#ef6a88", "#55b8ff"];
+    for (let index = 0; index < 18; index += 1) {
+      const piece = document.createElement("span");
+      piece.style.left = `${(index * 37) % 100}%`;
+      piece.style.setProperty("--confetti-delay", `${(index % 6) * 70}ms`);
+      piece.style.setProperty("--confetti-x", `${(index % 2 ? 1 : -1) * (20 + index * 3)}px`);
+      piece.style.setProperty("--confetti-color", colors[index % colors.length]);
+      layer.appendChild(piece);
+    }
+    document.body.appendChild(layer);
+    window.setTimeout(() => layer.remove(), 1800);
   }
 
   function showToast(message) {
