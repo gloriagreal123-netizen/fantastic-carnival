@@ -16,6 +16,7 @@ on:
       - "icon-512.png"
       - "scripts/sync-android-assets.py"
       - "scripts/export-native-course.js"
+      - "scripts/validate-course.js"
   push:
     branches:
       - main
@@ -34,6 +35,7 @@ on:
       - "icon-512.png"
       - "scripts/sync-android-assets.py"
       - "scripts/export-native-course.js"
+      - "scripts/validate-course.js"
   workflow_dispatch:
 
 permissions:
@@ -55,6 +57,7 @@ jobs:
         run: |
           python3 scripts/sync-android-assets.py
           node scripts/export-native-course.js
+          node scripts/validate-course.js
 
       - name: Set up Java 17
         uses: actions/setup-java@v5
@@ -133,13 +136,13 @@ jobs:
         run: |
           apk="app/build/outputs/apk/debug/app-debug.apk"
           test -f "$apk"
-          release_apk="PythonAcademy-1.0.4-debug.apk"
+          release_apk="PythonAcademy-1.1.0-debug.apk"
           cp "$apk" "$release_apk"
-          if gh release view v1.0.4-debug >/dev/null 2>&1; then
-            gh release upload v1.0.4-debug "$release_apk" --clobber
+          if gh release view v1.1.0-debug >/dev/null 2>&1; then
+            gh release upload v1.1.0-debug "$release_apk" --clobber
           else
-            gh release create v1.0.4-debug "$release_apk" \
+            gh release create v1.1.0-debug "$release_apk" \
               --target "$GITHUB_SHA" \
-              --title "Python Academy 1.0.4 (debug)" \
-              --notes "Native offline Android version 1.0.4. Fixed the launcher icon and MAIN/LAUNCHER activity. No WebView. If you installed an older debug package, uninstall it before installing this version."
+              --title "Python Academy 1.1.0 (debug)" \
+              --notes "Native offline Android 1.1.0: 24 lessons, 120 questions, 60 code examples, a redesigned interface and animations. No WebView. Uninstall an older debug package before installing this version."
           fi

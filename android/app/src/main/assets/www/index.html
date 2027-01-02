@@ -27,11 +27,16 @@
         <div class="sidebar-progress">
           <div class="sidebar-progress-row">
             <span>Прогресс курса</span>
-            <strong id="sidebarProgressText">0 из 13</strong>
+            <strong id="sidebarProgressText">0 из 24</strong>
           </div>
           <div class="progress-track" aria-hidden="true">
             <span id="sidebarProgressBar"></span>
           </div>
+        </div>
+
+        <div class="sidebar-stats" aria-label="Содержание курса">
+          <span><strong id="lessonCount">24</strong> урока</span>
+          <span><strong id="questionCount">120</strong> вопросов</span>
         </div>
 
         <label class="search-field" for="courseSearch">
@@ -119,6 +124,13 @@
                     <path d="M12 7v5l3 2"></path>
                   </svg>
                   <span id="lessonDuration">7 мин</span>
+                </span>
+                <span class="meta-item">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M9 11l3 3L22 4"></path>
+                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                  </svg>
+                  <span id="lessonQuestionCount">5 вопросов</span>
                 </span>
                 <span class="status-badge" id="lessonStatus">В процессе</span>
               </div>
